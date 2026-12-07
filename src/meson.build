@@ -149,6 +149,13 @@ if rvy_test_cc_found
     # BEQ/BNE with rs1 <= rs2 in capability mode was reserved in 0.9.6-0.9.9 and
     # removed in 0.9.10.
     {'name': 'test-reserved-branches', 'cheri_versions': ['0.9.9']},
+    # RVY defines YMODER and YMODEW in terms of the capability integrity
+    # checks, and requires only the addresses a trap vector can observe (BASE
+    # alone in Direct mode) to be representable on an xtvec write. These are
+    # checked against the RVY specification only, not 0.9.3.
+    {'name': 'test-ymoder-integrity', 'min_version': '0.9.9'},
+    {'name': 'test-ymodew-integrity', 'min_version': '0.9.9'},
+    {'name': 'test-xtvec-direct-mode', 'min_version': '0.9.9'},
   ]
 
   rvy_version_cflags = {

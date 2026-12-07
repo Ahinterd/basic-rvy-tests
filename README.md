@@ -146,11 +146,15 @@ number of the failing case, which is what the summary line shows.
 | `test-misa-y` | Turning CHERI off through `misa.Y`, and the CSRs that go with it |
 | `test-svyrg` | `Svyrg` and the `pte.rvy` field, under Sv39 paging |
 | `test-translation-priority` | Page table walk faults, and where they rank against the capability checks |
+| `test-ymoder-integrity` | YMODER returns 0 for a capability that fails an integrity check |
+| `test-ymodew-integrity` | YMODEW leaves the mode unchanged for a capability that fails an integrity check |
+| `test-xtvec-direct-mode` | Direct-mode mtvec/stvec writes do not check the Vectored range for representability |
 
 `test-branch-target-faults`, `test-exception-priority`, and `test-xepc-return`
 require `>= 0.9.6`; `test-svyrg` and `test-translation-priority` require
-`>= 0.9.7`; `test-misa-y` requires `>= 0.9.9`; and `test-reserved-branches` is
-v0.9.9 only.
+`>= 0.9.7`; `test-misa-y`, `test-ymoder-integrity`, `test-ymodew-integrity`,
+and `test-xtvec-direct-mode` require `>= 0.9.9`; and `test-reserved-branches`
+is v0.9.9 only.
 
 ## Layout
 
